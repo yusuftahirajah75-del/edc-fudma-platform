@@ -5,7 +5,7 @@ import { prisma } from './config/prisma';
 
 const PORT = env.PORT;
 
-const server = app.listen(PORT, () => {
+const server = app.listen(PORT, '0.0.0.0', () => {
   logger.info('================================================================');
   logger.info('🚀 EDC FUDMA BACKEND ENGINE SUCCESSFULLY STARTED');
   logger.info(`🏛️  Institution: Entrepreneurship Development Centre (EDC)`);

@@ -1,5 +1,5 @@
 # ==============================================================================
-# EDC FUDMA digital Enterprise Platform — Render Cloud Blueprint (render.yaml)
+# EDC FUDMA Digital Enterprise Platform — Render Cloud Blueprint (render.yaml)
 # Slogan: "OUR SKILLS, YOUR SOLUTIONS."
 # Architecture:
 #   A. Render Static Site (React 18 + TypeScript + Vite Frontend)
@@ -17,8 +17,8 @@ services:
     plan: free
     region: frankfurt
     rootDir: backend
-    buildCommand: npm install && npx prisma generate && npm run build
-    startCommand: npx prisma migrate deploy && npm start
+    buildCommand: npm install --include=dev && npx prisma generate && npm run build
+    startCommand: npx prisma migrate deploy && npm run seed:if-empty && npm start
     healthCheckPath: /api/v1/health
     envVars:
       - key: NODE_ENV
@@ -52,11 +52,11 @@ services:
       - key: PAYSTACK_BASE_URL
         value: https://api.paystack.co
       - key: PAYSTACK_SECRET_KEY
-        sync: false
+        value: sk_test_placeholder_for_edc_fudma_sandbox
       - key: PAYSTACK_PUBLIC_KEY
-        sync: false
+        value: pk_test_placeholder_for_edc_fudma_sandbox
       - key: PAYSTACK_WEBHOOK_SECRET
-        sync: false
+        value: whsec_placeholder_for_edc_fudma
       - key: BOOTSTRAP_ADMIN_TOKEN
         generateValue: true
 
@@ -67,7 +67,7 @@ services:
     name: edc-fudma-frontend
     runtime: static
     rootDir: frontend
-    buildCommand: npm install && npm run build
+    buildCommand: npm install --include=dev && npm run build
     staticPublishPath: ./dist
     routes:
       - type: rewrite
@@ -75,9 +75,12 @@ services:
         destination: /index.html
     envVars:
       - key: VITE_API_BASE_URL
-        value: https://edc-fudma-backend.onrender.com/api/v1
+        fromService:
+          type: web
+          name: edc-fudma-backend
+          property: host
       - key: VITE_PAYSTACK_PUBLIC_KEY
-        sync: false
+        value: pk_test_placeholder_for_edc_fudma_sandbox
 
 # ------------------------------------------------------------------------------
 # C. POSTGRESQL DATABASE (Render Free Tier)

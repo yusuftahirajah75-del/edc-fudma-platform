@@ -1,6 +1,10 @@
 import axios, { AxiosError } from 'axios';
 
-const API_BASE_URL = import.meta.env?.VITE_API_BASE_URL || '/api/v1';
+const rawApiUrl = (import.meta.env?.VITE_API_BASE_URL || '/api/v1').trim();
+const API_BASE_URL =
+  rawApiUrl.startsWith('http://') || rawApiUrl.startsWith('https://') || rawApiUrl.startsWith('/')
+    ? rawApiUrl.replace(/\/$/, '')
+    : `https://${rawApiUrl.replace(/\/$/, '')}/api/v1`;
 
 export const TOKEN_STORAGE_KEY = 'edc_fudma_access_token';
 export const USER_STORAGE_KEY = 'edc_fudma_user';

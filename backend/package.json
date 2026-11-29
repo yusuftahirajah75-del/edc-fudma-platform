@@ -12,6 +12,7 @@
     "prisma:deploy": "prisma migrate deploy",
     "prisma:studio": "prisma studio",
     "seed": "tsx prisma/seed.ts",
+    "seed:if-empty": "tsx prisma/seedIfEmpty.ts",
     "bootstrap:admin": "tsx src/utils/bootstrapAdmin.ts",
     "test": "jest --runInBand --detectOpenHandles --forceExit",
     "test:watch": "jest --watch",
