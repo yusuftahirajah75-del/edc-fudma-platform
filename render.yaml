@@ -75,10 +75,7 @@ services:
         destination: /index.html
     envVars:
       - key: VITE_API_BASE_URL
-        fromService:
-          type: web
-          name: edc-fudma-backend
-          property: host
+        value: https://edc-fudma-backend.onrender.com/api/v1
       - key: VITE_PAYSTACK_PUBLIC_KEY
         value: pk_test_placeholder_for_edc_fudma_sandbox
 

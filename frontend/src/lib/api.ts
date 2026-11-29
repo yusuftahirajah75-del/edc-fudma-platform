@@ -1,10 +1,15 @@
 import axios, { AxiosError } from 'axios';
 
 const rawApiUrl = (import.meta.env?.VITE_API_BASE_URL || '/api/v1').trim();
-const API_BASE_URL =
-  rawApiUrl.startsWith('http://') || rawApiUrl.startsWith('https://') || rawApiUrl.startsWith('/')
-    ? rawApiUrl.replace(/\/$/, '')
-    : `https://${rawApiUrl.replace(/\/$/, '')}/api/v1`;
+const resolveApiBaseUrl = (raw: string): string => {
+  if (raw.startsWith('http://') || raw.startsWith('https://') || raw.startsWith('/')) {
+    return raw.replace(/\/$/, '');
+  }
+  const cleanHost = raw.replace(/\/$/, '');
+  const fullHost = cleanHost.includes('.') ? cleanHost : `${cleanHost}.onrender.com`;
+  return `https://${fullHost}/api/v1`;
+};
+const API_BASE_URL = resolveApiBaseUrl(rawApiUrl);
 
 export const TOKEN_STORAGE_KEY = 'edc_fudma_access_token';
 export const USER_STORAGE_KEY = 'edc_fudma_user';
@@ -66,7 +71,7 @@ apiClient.interceptors.response.use(
     let message = error.response?.data?.message;
     if (!message) {
       if (error.code === 'ERR_NETWORK' || error.message === 'Network Error') {
-        message = 'Cannot connect to EDC backend server. Please verify that the backend engine is running on port 5000.';
+        message = 'Unable to reach the EDC backend server. If on Render Free tier, wait 20 seconds for cold-start wake-up and try again.';
       } else {
         message = error.message || 'An unexpected error occurred while communicating with the EDC server.';
       }
